@@ -1,0 +1,220 @@
+{
+  "SPHardwareDataType" : [
+    {
+      "_name" : "hardware_overview",
+      "activation_lock_status" : "activation_lock_enabled",
+      "boot_rom_version" : "1916.80.2.0.0 (iBridge: 20.16.4252.0.0,0)",
+      "cpu_type" : "8-Core Intel Core i9",
+      "current_processor_speed" : "2,3 GHz",
+      "l2_cache_core" : "256 KB",
+      "l3_cache" : "16 MB",
+      "machine_model" : "MacBookPro16,1",
+      "machine_name" : "MacBook Pro",
+      "model_number" : "MVVK2LL/A",
+      "number_processors" : 8,
+      "packages" : 1,
+      "physical_memory" : "32 GB",
+      "platform_UUID" : "00000000-0000-0000-0000-000000000000",
+      "serial_number" : "TESTSERIAL02"
+    }
+  ],
+  "SPMemoryDataType" : [
+    {
+      "_name" : "SPMemoryDataType",
+      "_items" : [
+        {
+          "_name" : "BANK 0/ChannelA-DIMM0",
+          "dimm_manufacturer" : "0x80CE",
+          "dimm_size" : "16 GB",
+          "dimm_speed" : "2667 MHz",
+          "dimm_status" : "ok",
+          "dimm_type" : "DDR4"
+        },
+        {
+          "_name" : "BANK 2/ChannelB-DIMM0",
+          "dimm_size" : "16 GB",
+          "dimm_type" : "DDR4"
+        }
+      ]
+    }
+  ],
+  "SPPowerDataType" : [
+    {
+      "_name" : "spbattery_information",
+      "sppower_battery_charge_info" : {
+        "sppower_battery_fully_charged" : "TRUE",
+        "sppower_battery_is_charging" : "FALSE",
+        "sppower_battery_state_of_charge" : 100
+      },
+      "sppower_battery_health_info" : {
+        "sppower_battery_cycle_count" : 1043,
+        "sppower_battery_health" : "Service Recommended"
+      }
+    },
+    {
+      "_name" : "sppower_ac_charger_information",
+      "sppower_ac_charger_watts" : "60",
+      "sppower_battery_charger_connected" : "TRUE",
+      "sppower_battery_is_charging" : "FALSE"
+    }
+  ],
+  "SPNVMeDataType" : [
+    {
+      "_name" : "Generic SSD Controller",
+      "_items" : [
+        {
+          "_name" : "APPLE SSD AP1024N",
+          "bsd_name" : "disk0",
+          "detachable_drive" : "no",
+          "device_model" : "APPLE SSD AP1024N",
+          "size" : "1 TB",
+          "size_in_bytes" : 1000555581440,
+          "smart_status" : "Verified",
+          "spnvme_trim_support" : "Yes"
+        }
+      ]
+    }
+  ],
+  "SPSerialATADataType" : [ ],
+  "SPDisplaysDataType" : [
+    {
+      "_name" : "Intel UHD Graphics 630",
+      "spdisplays_vendor" : "sppci_vendor_intel",
+      "sppci_bus" : "spdisplays_builtin",
+      "sppci_device_type" : "spdisplays_gpu",
+      "sppci_model" : "Intel UHD Graphics 630",
+      "spdisplays_ndrvs" : [
+        {
+          "_name" : "Color LCD",
+          "_spdisplays_displayID" : "4280a4c",
+          "_spdisplays_pixels" : "3072 x 1920",
+          "_spdisplays_resolution" : "1536 x 960 @ 60.00Hz",
+          "spdisplays_connection_type" : "spdisplays_internal",
+          "spdisplays_display_type" : "spdisplays_built-in_retinaLCD",
+          "spdisplays_main" : "spdisplays_yes"
+        }
+      ]
+    },
+    {
+      "_name" : "AMD Radeon Pro 5500M",
+      "spdisplays_vendor" : "sppci_vendor_amd",
+      "sppci_bus" : "spdisplays_pcie_device",
+      "sppci_device_type" : "spdisplays_gpu",
+      "sppci_model" : "AMD Radeon Pro 5500M",
+      "spdisplays_ndrvs" : [
+        {
+          "_name" : "Color LCD",
+          "_spdisplays_displayID" : "4280a4c",
+          "_spdisplays_pixels" : "3072 x 1920",
+          "spdisplays_connection_type" : "spdisplays_internal"
+        }
+      ]
+    }
+  ],
+  "SPAirPortDataType" : [
+    {
+      "spairport_airport_interfaces" : [
+        {
+          "_name" : "en0",
+          "spairport_card_type" : "Wi-Fi  (0x14E4, 0x7BF)",
+          "spairport_status_information" : "spairport_status_off",
+          "spairport_supported_phymodes" : "802.11 a/b/g/n/ac"
+        }
+      ]
+    }
+  ],
+  "SPBluetoothDataType" : [
+    {
+      "local_device_title" : {
+        "general_address" : "00-00-00-00-00-00",
+        "general_chipset" : "4364B0",
+        "general_fw_version" : "v96 c4405",
+        "general_power" : "attrib_On"
+      },
+      "device_title" : [
+        {
+          "Magic Trackpad" : {
+            "device_isconnected" : "attrib_Yes",
+            "device_ispaired" : "attrib_Yes"
+          }
+        },
+        {
+          "AirPods" : {
+            "device_isconnected" : "attrib_No",
+            "device_ispaired" : "attrib_Yes"
+          }
+        }
+      ]
+    }
+  ],
+  "SPThunderboltDataType" : [
+    { "_name" : "thunderbolt_bus_0", "device_name_key" : "MacBook Pro", "vendor_name_key" : "Apple Inc." },
+    { "_name" : "thunderbolt_bus_1", "device_name_key" : "MacBook Pro", "vendor_name_key" : "Apple Inc." }
+  ],
+  "SPCardReaderDataType" : [ ],
+  "SPConfigurationProfileDataType" : [
+    {
+      "_name" : "spconfigprofile_device_profiles",
+      "_items" : [
+        {
+          "_name" : "Acme Corp MDM Profile",
+          "spconfigprofile_description" : "Device management",
+          "spconfigprofile_organization" : "Acme Corp",
+          "spconfigprofile_profile_identifier" : "com.acme.mdm",
+          "spconfigprofile_profile_uuid" : "11111111-1111-1111-1111-111111111111",
+          "spconfigprofile_verification_state" : "verified",
+          "_items" : [
+            {
+              "_name" : "com.apple.mdm",
+              "spconfigprofile_payload_identifier" : "com.acme.mdm.payload"
+            }
+          ]
+        },
+        {
+          "_name" : "Wi-Fi Settings",
+          "spconfigprofile_profile_identifier" : "com.acme.wifi",
+          "spconfigprofile_profile_uuid" : "22222222-2222-2222-2222-222222222222"
+        }
+      ]
+    }
+  ],
+  "SPiBridgeDataType" : [
+    {
+      "_name" : "Controller Information",
+      "ibridge_boot_uuid" : "00000000-0000-0000-0000-000000000000",
+      "ibridge_build" : "20P4252",
+      "ibridge_model_name" : "Apple T2 Security Chip",
+      "ibridge_secure_boot" : "Full Security"
+    }
+  ],
+  "SPUSBDataType" : [
+    {
+      "_name" : "USB31Bus",
+      "host_controller" : "AppleUSBXHCITR",
+      "_items" : [
+        {
+          "_name" : "Apple T2 Bus",
+          "Built-in_Device" : "Yes",
+          "manufacturer" : "Apple Inc.",
+          "_items" : [
+            { "_name" : "Touch Bar Backlight", "Built-in_Device" : "Yes", "manufacturer" : "Apple Inc." },
+            { "_name" : "Apple Internal Keyboard / Trackpad", "Built-in_Device" : "Yes", "manufacturer" : "Apple Inc." }
+          ]
+        }
+      ]
+    },
+    {
+      "_name" : "USB30Bus",
+      "host_controller" : "AppleUSBXHCIAR",
+      "_items" : [
+        {
+          "_name" : "USB3.0 Hub",
+          "manufacturer" : "VIA Labs, Inc.",
+          "_items" : [
+            { "_name" : "Flash Drive", "manufacturer" : "Samsung" }
+          ]
+        }
+      ]
+    }
+  ]
+}

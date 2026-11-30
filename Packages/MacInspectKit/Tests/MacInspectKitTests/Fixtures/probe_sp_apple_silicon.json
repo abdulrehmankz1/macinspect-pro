@@ -1,0 +1,226 @@
+{
+  "SPHardwareDataType" : [
+    {
+      "_name" : "hardware_overview",
+      "activation_lock_status" : "activation_lock_disabled",
+      "boot_rom_version" : "10151.101.3",
+      "chip_type" : "Apple M1 Pro",
+      "machine_model" : "MacBookPro18,3",
+      "machine_name" : "MacBook Pro",
+      "model_number" : "MKGP3LL/A",
+      "number_processors" : "proc 10:8:2",
+      "os_loader_version" : "10151.101.3",
+      "physical_memory" : "16 GB",
+      "platform_UUID" : "00000000-0000-0000-0000-000000000000",
+      "serial_number" : "TESTSERIAL01"
+    }
+  ],
+  "SPMemoryDataType" : [
+    {
+      "SPMemoryDataType" : "16 GB",
+      "dimm_manufacturer" : "Hynix",
+      "dimm_type" : "LPDDR5"
+    }
+  ],
+  "SPPowerDataType" : [
+    {
+      "_name" : "spbattery_information",
+      "sppower_battery_charge_info" : {
+        "sppower_battery_at_warn_level" : "FALSE",
+        "sppower_battery_fully_charged" : "FALSE",
+        "sppower_battery_is_charging" : "TRUE",
+        "sppower_battery_state_of_charge" : 81
+      },
+      "sppower_battery_health_info" : {
+        "sppower_battery_cycle_count" : 212,
+        "sppower_battery_health" : "Good",
+        "sppower_battery_health_maximum_capacity" : "91%"
+      },
+      "sppower_battery_model_info" : {
+        "sppower_battery_cell_revision" : "2403",
+        "sppower_battery_device_name" : "bq40z651",
+        "sppower_battery_firmware_version" : "0b00",
+        "sppower_battery_hardware_revision" : "0100"
+      }
+    },
+    {
+      "_name" : "sppower_ac_charger_information",
+      "sppower_ac_charger_ID" : "0x7001",
+      "sppower_ac_charger_family" : "0xe000400a",
+      "sppower_ac_charger_name" : "96W USB-C Power Adapter",
+      "sppower_ac_charger_watts" : "96",
+      "sppower_battery_charger_connected" : "TRUE",
+      "sppower_battery_is_charging" : "TRUE"
+    }
+  ],
+  "SPNVMeDataType" : [
+    {
+      "_items" : [
+        {
+          "_name" : "APPLE SSD AP0512R",
+          "bsd_name" : "disk0",
+          "detachable_drive" : "no",
+          "device_model" : "APPLE SSD AP0512R",
+          "device_revision" : "387.100.",
+          "partition_map_type" : "guid_partition_map_type",
+          "removable_media" : "no",
+          "size" : "500.28 GB",
+          "size_in_bytes" : 500277790720,
+          "smart_status" : "Verified",
+          "spnvme_trim_support" : "Yes"
+        }
+      ],
+      "_name" : "Apple SSD Controller"
+    }
+  ],
+  "SPSerialATADataType" : [ ],
+  "SPDisplaysDataType" : [
+    {
+      "_name" : "Apple M1 Pro",
+      "spdisplays_mtlgpufamilysupport" : "spdisplays_metal3",
+      "spdisplays_ndrvs" : [
+        {
+          "_name" : "Color LCD",
+          "_spdisplays_display-product-id" : "a050",
+          "_spdisplays_display-vendor-id" : "610",
+          "_spdisplays_displayID" : "1",
+          "_spdisplays_pixels" : "3024 x 1964",
+          "_spdisplays_resolution" : "1512 x 982 @ 120.00Hz",
+          "spdisplays_ambient_brightness" : "spdisplays_yes",
+          "spdisplays_connection_type" : "spdisplays_internal",
+          "spdisplays_display_type" : "spdisplays_built-in-liquid-retina-xdr",
+          "spdisplays_main" : "spdisplays_yes",
+          "spdisplays_mirror" : "spdisplays_off",
+          "spdisplays_online" : "spdisplays_yes",
+          "spdisplays_pixelresolution" : "spdisplays_3024x1964Retina"
+        },
+        {
+          "_name" : "DELL U2720Q",
+          "_spdisplays_displayID" : "2",
+          "_spdisplays_pixels" : "3840 x 2160",
+          "_spdisplays_resolution" : "1920 x 1080 @ 60.00Hz",
+          "spdisplays_mirror" : "spdisplays_off",
+          "spdisplays_online" : "spdisplays_yes"
+        }
+      ],
+      "spdisplays_vendor" : "sppci_vendor_Apple",
+      "sppci_bus" : "spdisplays_builtin",
+      "sppci_cores" : "16",
+      "sppci_device_type" : "spdisplays_gpu",
+      "sppci_model" : "Apple M1 Pro"
+    }
+  ],
+  "SPAirPortDataType" : [
+    {
+      "spairport_airport_interfaces" : [
+        {
+          "_name" : "en0",
+          "spairport_airdrop_channel" : 149,
+          "spairport_caps_airdrop" : "spairport_caps_supported",
+          "spairport_card_type" : "Wi-Fi  (0x14E4, 0x4387)",
+          "spairport_firmware_version" : "wl0: Sep 21 2023 18:57:47 version 20.10.1035.4.8.7.146 FWID 01-3a4e3ad3",
+          "spairport_status_information" : "spairport_status_connected",
+          "spairport_supported_phymodes" : "802.11 a/b/g/n/ac/ax",
+          "spairport_wireless_country_code" : "US"
+        },
+        {
+          "_name" : "awdl0",
+          "spairport_supported_phymodes" : "802.11 a/b/g/n/ac/ax"
+        }
+      ],
+      "spairport_software_information" : {
+        "spairport_corewlan_version" : "16.0 (1657)"
+      }
+    }
+  ],
+  "SPBluetoothDataType" : [
+    {
+      "controller_properties" : {
+        "controller_address" : "00:00:00:00:00:00",
+        "controller_chipset" : "BCM_4387",
+        "controller_discoverable" : "attrib_off",
+        "controller_firmwareVersion" : "22.1.534.2950",
+        "controller_productID" : "0x4387",
+        "controller_state" : "attrib_on",
+        "controller_supportedServices" : "0x392039",
+        "controller_transport" : "PCIe",
+        "controller_vendorID" : "0x004C (Apple)"
+      },
+      "device_connected" : [
+        {
+          "Magic Keyboard" : {
+            "device_address" : "00:00:00:00:00:01",
+            "device_minorType" : "Keyboard"
+          }
+        }
+      ],
+      "device_not_connected" : [
+        {
+          "AirPods Pro" : {
+            "device_address" : "00:00:00:00:00:02",
+            "device_minorType" : "Headphones"
+          }
+        },
+        {
+          "Magic Mouse" : {
+            "device_address" : "00:00:00:00:00:03",
+            "device_minorType" : "Mouse"
+          }
+        }
+      ]
+    }
+  ],
+  "SPThunderboltDataType" : [
+    {
+      "_name" : "thunderboltusb4_bus_0",
+      "device_name_key" : "MacBook Pro",
+      "receptacle_1_tag" : {
+        "current_speed_key" : "Up to 40 Gb/s",
+        "receptacle_id_key" : "1",
+        "receptacle_status_key" : "receptacle_connected"
+      },
+      "vendor_name_key" : "Apple Inc.",
+      "_items" : [
+        {
+          "_name" : "TS3 Plus",
+          "device_name_key" : "TS3 Plus",
+          "vendor_name_key" : "CalDigit, Inc."
+        }
+      ]
+    },
+    {
+      "_name" : "thunderboltusb4_bus_1",
+      "device_name_key" : "MacBook Pro",
+      "vendor_name_key" : "Apple Inc."
+    },
+    {
+      "_name" : "thunderboltusb4_bus_2",
+      "device_name_key" : "MacBook Pro",
+      "vendor_name_key" : "Apple Inc."
+    }
+  ],
+  "SPCardReaderDataType" : [
+    {
+      "_name" : "spcardreader",
+      "spcardreader_device-id" : "0x1001",
+      "spcardreader_revision-id" : "0x0001",
+      "spcardreader_vendor-id" : "0x05ac"
+    }
+  ],
+  "SPConfigurationProfileDataType" : [ ],
+  "SPiBridgeDataType" : [ ],
+  "SPUSBHostDataType" : [
+    {
+      "_name" : "USB 3.1 Bus",
+      "USBKeyHostController" : "AppleT6000USBXHCI",
+      "_items" : [
+        {
+          "_name" : "USB Receiver",
+          "USBDeviceKeyProductName" : "USB Receiver",
+          "USBDeviceKeyVendorName" : "Logitech",
+          "USBDeviceKeyLinkSpeed" : "12 Mb/s"
+        }
+      ]
+    }
+  ]
+}

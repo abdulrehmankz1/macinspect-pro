@@ -1,0 +1,52 @@
+{
+  "SPHardwareDataType" : [
+    {
+      "_name" : "hardware_overview",
+      "boot_rom_version" : "476.0.0.0.0",
+      "cpu_type" : "Dual-Core Intel Core i5",
+      "machine_model" : "MacBookAir7,2",
+      "machine_name" : "MacBook Air",
+      "number_processors" : 2,
+      "physical_memory" : "8 GB",
+      "serial_number" : "TESTSERIAL03"
+    }
+  ],
+  "SPSerialATADataType" : [
+    {
+      "_name" : "AHCI Controller",
+      "_items" : [
+        {
+          "_name" : "APPLE SSD SM0128G",
+          "bsd_name" : "disk0",
+          "detachable_drive" : "no",
+          "device_model" : "APPLE SSD SM0128G",
+          "size" : "121.33 GB",
+          "smart_status" : "Failing",
+          "spsata_medium_type" : "Solid State",
+          "spsata_trim_support" : "Yes"
+        }
+      ]
+    },
+    {
+      "_name" : "External SATA",
+      "_items" : [
+        {
+          "_name" : "ST1000LM035",
+          "bsd_name" : "disk2",
+          "detachable_drive" : "yes",
+          "device_model" : "ST1000LM035-1RK172",
+          "size_in_bytes" : 1000204886016,
+          "smart_status" : "Not Supported",
+          "spsata_medium_type" : "Rotational",
+          "spsata_trim_support" : "No"
+        }
+      ]
+    }
+  ],
+  "SPPowerDataType" : [
+    {
+      "_name" : "sppower_ac_charger_information",
+      "sppower_battery_charger_connected" : "TRUE"
+    }
+  ]
+}

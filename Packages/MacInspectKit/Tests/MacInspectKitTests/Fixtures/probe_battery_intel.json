@@ -1,0 +1,13 @@
+{
+  "BatteryInstalled": true,
+  "CycleCount": 312,
+  "DesignCapacity": 8790,
+  "MaxCapacity": 7905,
+  "CurrentCapacity": 5534,
+  "IsCharging": false,
+  "ExternalConnected": false,
+  "FullyCharged": false,
+  "Temperature": 3011,
+  "Voltage": 12210,
+  "ManufactureDate": 20174
+}

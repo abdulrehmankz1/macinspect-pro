@@ -1,0 +1,113 @@
+name: Build macOS App
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  XCODEGEN_VERSION: "2.49.0"
+  XCODEGEN_SHA256: "ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Unit tests (MacInspectKit)
+        run: swift test --package-path Packages/MacInspectKit 2>&1 | tee kit-tests.log
+
+      - name: Install XcodeGen (pinned, checksum-verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          echo "${XCODEGEN_SHA256}  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build universal app (Release)
+        run: |
+          xcodebuild \
+            -project MacInspectPro.xcodeproj \
+            -scheme MacInspectPro \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)"
+          test -d "build/Build/Products/Release/MacInspect Pro.app"
+
+      - name: Ad-hoc sign (hardened runtime) and package
+        run: |
+          APP="build/Build/Products/Release/MacInspect Pro.app"
+          codesign --force --deep --options runtime \
+            --entitlements App/MacInspectPro/Resources/MacInspectPro.entitlements \
+            --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          lipo -archs "$APP/Contents/MacOS/MacInspect Pro"
+          ditto -c -k --keepParent "$APP" MacInspectPro.zip
+
+      - name: Upload app artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MacInspectPro-${{ github.sha }}
+          path: MacInspectPro.zip
+          retention-days: 30
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-logs-${{ github.sha }}
+          path: |
+            kit-tests.log
+            xcodebuild.log
+          if-no-files-found: ignore
+
+  release:
+    # Publishes the app on the Releases page for tagged builds (vX.Y.Z), downloadable without signing in.
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built app
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: MacInspectPro-${{ github.sha }}
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          shasum -a 256 MacInspectPro.zip > MacInspectPro.zip.sha256
+          NOTES="Universal macOS app (Apple silicon + Intel), macOS 12 or later. Ad-hoc signed, not notarized: on first launch use right-click > Open, or on macOS 15 open System Settings > Privacy & Security > Open Anyway. Verify the download with MacInspectPro.zip.sha256."
+          gh release create "$TAG" MacInspectPro.zip MacInspectPro.zip.sha256 --repo "$GITHUB_REPOSITORY" --title "MacInspect Pro $TAG" --notes "$NOTES"

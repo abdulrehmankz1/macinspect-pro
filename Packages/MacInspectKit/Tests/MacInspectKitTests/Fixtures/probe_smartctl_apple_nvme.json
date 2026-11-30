@@ -1,0 +1,34 @@
+{
+  "json_format_version" : [1, 0],
+  "smartctl" : {
+    "version" : [7, 4],
+    "svn_revision" : "5530",
+    "platform_info" : "Darwin 23.4.0 arm64",
+    "argv" : ["smartctl", "-a", "-j", "disk0"],
+    "exit_status" : 4
+  },
+  "device" : { "name" : "IOService:/AppleARMPE/arm-io/AppleT600xIO/ans@8F400000", "type" : "nvme", "protocol" : "NVMe" },
+  "model_name" : "APPLE SSD AP0512R",
+  "smart_support" : { "available" : true, "enabled" : true },
+  "smart_status" : { "passed" : true, "nvme" : { "value" : 0 } },
+  "nvme_smart_health_information_log" : {
+    "critical_warning" : 0,
+    "temperature" : 33,
+    "available_spare" : 100,
+    "available_spare_threshold" : 99,
+    "percentage_used" : 3,
+    "data_units_read" : 54321987,
+    "data_units_written" : 43210876,
+    "host_reads" : 812345678,
+    "host_writes" : 512345678,
+    "controller_busy_time" : 0,
+    "power_cycles" : 412,
+    "power_on_hours" : 1876,
+    "unsafe_shutdowns" : 27,
+    "media_errors" : 0,
+    "num_err_log_entries" : 0
+  },
+  "temperature" : { "current" : 33 },
+  "power_cycle_count" : 412,
+  "power_on_time" : { "hours" : 1876 }
+}

@@ -1,0 +1,55 @@
+name: MacInspectPro
+options:
+  bundleIdPrefix: com.macinspectpro
+  deploymentTarget:
+    macOS: "12.0"
+  createIntermediateGroups: true
+packages:
+  MacInspectKit:
+    path: Packages/MacInspectKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "12.0"
+targets:
+  MacInspectPro:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/MacInspectPro
+    dependencies:
+      - package: MacInspectKit
+    info:
+      path: App/MacInspectPro/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: MacInspect Pro
+        CFBundleName: MacInspect Pro
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "12.0"
+        NSHumanReadableCopyright: "Diagnostics run locally. No data leaves this Mac."
+        NSCameraUsageDescription: "MacInspect Pro shows a live camera preview so you can confirm the FaceTime camera works. Video is never recorded or uploaded."
+        NSMicrophoneUsageDescription: "MacInspect Pro records a short local sample so you can confirm the microphone works. Audio is kept in memory and never uploaded."
+    entitlements:
+      path: App/MacInspectPro/Resources/MacInspectPro.entitlements
+      properties:
+        com.apple.security.device.camera: true
+        com.apple.security.device.audio-input: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macinspectpro.app
+        PRODUCT_NAME: MacInspect Pro
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        COMBINE_HIDPI_IMAGES: YES
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "Charts"]
+schemes:
+  MacInspectPro:
+    build:
+      targets:
+        MacInspectPro: all
+    run:
+      config: Debug
+    archive:
+      config: Release
