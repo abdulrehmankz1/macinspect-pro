@@ -1,0 +1,19 @@
+name: Feature or model request
+description: Suggest a new check, a missing Mac model, or a catalog correction.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should MacInspect Pro check or do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter to a buyer?
+  - type: input
+    id: source
+    attributes:
+      label: Source (for model data)
+      description: Link to Apple's technical specifications or another reliable source.

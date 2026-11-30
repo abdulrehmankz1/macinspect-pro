@@ -106,12 +106,12 @@ final class ParsingTestsSystemProfiler: XCTestCase {
     func testStorageSATA() throws {
         let devices = SPStorageParser.parse(try ProbeFixture.document(sataLegacy))
         XCTAssertEqual(devices.count, 2)
-        let internal = devices[0]
-        XCTAssertEqual(internal.protocolName, "SATA")
-        XCTAssertEqual(internal.capacityBytes, 121_330_000_000)
-        XCTAssertEqual(internal.smartStatus, "Failing")
-        XCTAssertEqual(internal.isSolidState, true)
-        XCTAssertEqual(internal.isInternal, true)
+        let internalDrive = devices[0]
+        XCTAssertEqual(internalDrive.protocolName, "SATA")
+        XCTAssertEqual(internalDrive.capacityBytes, 121_330_000_000)
+        XCTAssertEqual(internalDrive.smartStatus, "Failing")
+        XCTAssertEqual(internalDrive.isSolidState, true)
+        XCTAssertEqual(internalDrive.isInternal, true)
         let external = devices[1]
         XCTAssertEqual(external.capacityBytes, 1_000_204_886_016)
         XCTAssertEqual(external.isInternal, false)

@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is wrong, crashes, or a reading looks incorrect.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't include serial numbers, Apple Account details or other personal information.
+  - type: input
+    id: model
+    attributes:
+      label: Mac model
+      description: From Apple menu › About This Mac, e.g. "MacBook Pro 14-inch, 2021 (M1 Pro)" or MacBookPro18,3
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. 15.1 (24B83)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MacInspect Pro version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the check name and the status shown (PASS, WARNING, FAIL, UNKNOWN, NOT TESTED, NOT SUPPORTED).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Was Demo Mode on?
+      options: ["No", "Yes"]
+    validations:
+      required: true

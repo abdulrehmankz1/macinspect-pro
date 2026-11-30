@@ -37,6 +37,9 @@ jobs:
           swift --version
 
       - name: Unit tests (MacInspectKit)
+        id: tests
+        # The app still builds when tests fail so one run reports every problem; the last step fails the job.
+        continue-on-error: true
         run: swift test --package-path Packages/MacInspectKit 2>&1 | tee kit-tests.log
 
       - name: Install XcodeGen (pinned, checksum-verified)
@@ -72,6 +75,12 @@ jobs:
           codesign --verify --deep --strict "$APP"
           lipo -archs "$APP/Contents/MacOS/MacInspect Pro"
           ditto -c -k --keepParent "$APP" MacInspectPro.zip
+
+      - name: Fail if unit tests failed
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "::error::MacInspectKit unit tests failed; see kit-tests.log in the build-logs artifact."
+          exit 1
 
       - name: Upload app artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
