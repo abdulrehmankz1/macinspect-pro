@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-01
+
+### Fixed
+- The app now has its own icon in Finder, the Dock and Launchpad instead of the generic placeholder.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
